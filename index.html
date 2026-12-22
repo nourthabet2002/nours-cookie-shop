@@ -36,7 +36,9 @@
           <div class="panel-title"><div><p class="eyebrow">THE DAILY SPECIAL</p><h2>Plan your day</h2></div><span class="fresh-badge">✦ &nbsp;Fresh batch, fresh start</span></div>
           <p class="panel-intro">A little planning goes a long way. Keep an eye on your budget, then make it a good one.</p>
           <form id="dayForm">
-            <label class="field-label" for="bakeInput"><span>How many to bake?</span><span class="field-hint">$0.40 each to make</span></label>
+            <label class="field-label" for="varietyInput"><span>Today's cookie</span><span class="field-hint" id="varietyHint">$0.40 each to make</span></label>
+            <select id="varietyInput" class="variety-select"><option value="classic">Classic chocolate chip · $2.00</option><option value="oatmeal">Oatmeal raisin · $1.80</option><option value="double">Double chocolate · $2.50</option><option value="berry">Berry sugar cookie · $2.20</option></select>
+            <label class="field-label" for="bakeInput"><span>How many to bake?</span><span class="field-hint">Choose a fresh batch</span></label>
             <div class="input-wrap"><input id="bakeInput" type="number" min="0" max="1000" step="1" value="100" inputmode="numeric"><span>cookies</span></div>
             <div class="range-row"><input id="bakeRange" type="range" min="0" max="400" value="100" aria-label="Cookies to bake"><span class="range-caption" id="bakeRangeCaption">100 cookies</span></div>
             <label class="field-label price-label" for="priceInput"><span>Set your price</span><span class="field-hint">Think about your neighbors</span></label>

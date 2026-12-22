@@ -3,7 +3,7 @@
   const STORAGE_KEY = 'kevins-cookie-shop-tycoon-v1';
   const STARTING_CASH = 100;
   const DAYS = 30;
-  const BAKE_COST = 0.40;
+  const VARIETIES = { classic: { name: 'Classic chocolate chip', cost: 0.40, price: 2 }, oatmeal: { name: 'Oatmeal raisin', cost: 0.32, price: 1.8 }, double: { name: 'Double chocolate', cost: 0.55, price: 2.5 }, berry: { name: 'Berry sugar cookie', cost: 0.46, price: 2.2 } };
   const $ = (id) => document.getElementById(id);
   const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
   const whole = (value) => new Intl.NumberFormat('en-US').format(value);
@@ -20,6 +20,7 @@
   let game = loadGame();
   const form = $('dayForm');
   const bakeInput = $('bakeInput');
+  const varietyInput = $('varietyInput');
   const bakeRange = $('bakeRange');
   const priceInput = $('priceInput');
   const adInput = $('adInput');
@@ -32,8 +33,10 @@
   function updateForecast() {
     const bake = clamp(Math.round(Number(bakeInput.value) || 0), 0, 1000);
     const ads = clamp(Math.round(Number(adInput.value) || 0), 0, 1000);
-    const cost = bake * BAKE_COST + ads;
-    $('forecastText').textContent = `Baking will cost ${money(bake * BAKE_COST)} · Advertising ${money(ads)}`;
+    const variety = VARIETIES[varietyInput.value] || VARIETIES.classic;
+    const cost = bake * variety.cost + ads;
+    $('varietyHint').textContent = `${money(variety.cost)} cost · ${money(variety.price)} suggested price`;
+    $('forecastText').textContent = `Baking will cost ${money(bake * variety.cost)} · Advertising ${money(ads)}`;
     $('forecastTotal').textContent = money(cost);
     $('bakeRangeCaption').textContent = `${whole(bake)} cookies`;
     $('adRangeCaption').textContent = ads === 0 ? 'No advertising' : ads <= 15 ? 'A little nudge' : ads <= 40 ? 'Getting the word out' : 'Big buzz today';
@@ -56,7 +59,8 @@
     $('rProfit').textContent = money(result.profit);
     $('rProfit').className = result.profit >= 0 ? 'profit-positive' : 'profit-negative';
     $('rCash').textContent = money(result.cash);
-    $('resultMessage').textContent = result.sold === result.baked ? 'Every last cookie found a home!' : `${whole(result.baked - result.sold)} cookies left on the cooling rack.`;
+    const leftovers = result.sold === result.baked ? 'Every last cookie found a home!' : `${whole(result.baked - result.sold)} left on the cooling rack.`;
+    $('resultMessage').textContent = `${result.variety || 'Classic chocolate chip'} · ${leftovers}`;
   }
   function updateHistory() {
     $('historyCount').textContent = `${game.history.length} ${game.history.length === 1 ? 'DAY' : 'DAYS'}`;
@@ -120,6 +124,12 @@
   }
   bakeInput.addEventListener('input', updateForecast);
   adInput.addEventListener('input', updateForecast);
+  varietyInput.addEventListener('change', () => {
+    const variety = VARIETIES[varietyInput.value] || VARIETIES.classic;
+    priceInput.value = variety.price.toFixed(2);
+    document.querySelectorAll('.price-presets button').forEach((button) => button.classList.toggle('selected', Number(button.dataset.price) === variety.price));
+    updateForecast();
+  });
   bakeRange.addEventListener('input', () => syncNumberToRange(bakeInput, bakeRange));
   adRange.addEventListener('input', () => syncNumberToRange(adInput, adRange));
   priceInput.addEventListener('input', () => document.querySelectorAll('.price-presets button').forEach((button) => button.classList.toggle('selected', Number(button.dataset.price) === Number(priceInput.value))));
@@ -131,9 +141,10 @@
     event.preventDefault();
     if (game.day > DAYS) return;
     const baked = clamp(Math.round(Number(bakeInput.value) || 0), 0, 1000);
-    const price = clamp(Math.round((Number(priceInput.value) || 0.25) * 100) / 100, 0.25, 20);
+    const variety = VARIETIES[varietyInput.value] || VARIETIES.classic;
+    const price = clamp(Math.round((Number(priceInput.value) || variety.price) * 100) / 100, 0.25, 20);
     const advertising = clamp(Math.round(Number(adInput.value) || 0), 0, 1000);
-    const expenses = baked * BAKE_COST + advertising;
+    const expenses = baked * variety.cost + advertising;
     if (expenses > game.cash + 0.0001) { $('formFootnote').textContent = `You need ${money(expenses - game.cash)} more to make this plan work.`; return; }
     // Demand starts at 40 cookies, rises with advertising, and falls as the price climbs.
     // Small day-to-day shifts keep the forecast lively while leaving the choices in control.
@@ -143,7 +154,7 @@
     const profit = Math.round((revenue - expenses) * 100) / 100;
     game.cash = Math.round((game.cash + profit) * 100) / 100;
     game.baked += baked; game.sold += sold; game.profit = Math.round((game.profit + profit) * 100) / 100;
-    game.lastResult = { day: game.day, baked, sold, price, advertising, revenue, expenses: Math.round(expenses * 100) / 100, profit, cash: game.cash };
+    game.lastResult = { day: game.day, baked, sold, price, variety: variety.name, advertising, revenue, expenses: Math.round(expenses * 100) / 100, profit, cash: game.cash };
     game.history.push(game.lastResult);
     game.day += 1;
     animateCustomers(game.lastResult);
