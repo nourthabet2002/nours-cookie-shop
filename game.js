@@ -59,7 +59,7 @@
     $('rProfit').textContent = money(result.profit);
     $('rProfit').className = result.profit >= 0 ? 'profit-positive' : 'profit-negative';
     $('rCash').textContent = money(result.cash);
-    const leftovers = result.sold === result.baked ? 'Every last cookie found a home!' : `${whole(result.baked - result.sold)} left on the cooling rack.`;
+    const leftovers = result.baked === 0 ? 'No cookies were baked today.' : result.sold === result.baked ? 'Every last cookie found a home!' : `${whole(result.baked - result.sold)} left on the cooling rack.`;
     $('resultMessage').textContent = `${result.variety || 'Classic chocolate chip'} · ${leftovers}`;
   }
   function updateHistory() {
