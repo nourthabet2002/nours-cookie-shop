@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>Kevin's Cookie Shop Tycoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kevin's Cookie Shop Tycoon home"><span class="brand-mark" aria-hidden="true">✳</span><span>kevin's <b>cookie shop</b></span></a>
+      <div class="top-actions"><span class="open-pill"><i></i> SHOP OPEN</span><button class="icon-button" id="resetButton" type="button" aria-label="Start a new game" title="Start a new game">↺</button><span class="avatar">K</span></div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div><p class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</p><h1>Make today <em>delicious.</em></h1><p class="welcome-copy">One little shop. Thirty big days. Let's see what you can bake.</p></div>
+        <div class="day-card"><span class="day-icon">☀</span><div><span class="label">TODAY AT THE SHOP</span><strong id="dayLabel">Day 1 of 30</strong></div><span class="day-progress"><span id="progressFill"></span></span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Shop finances">
+        <article class="stat-card cash-card"><div class="stat-heading"><span>Cash in the till</span><span class="stat-icon green">$</span></div><strong id="cashValue">$100.00</strong><span class="stat-caption" id="cashCaption">Your starting nest egg</span></article>
+        <article class="stat-card"><div class="stat-heading"><span>Cookies baked</span><span class="stat-icon peach">✳</span></div><strong id="bakedValue">0</strong><span class="stat-caption">Total from the oven</span></article>
+        <article class="stat-card"><div class="stat-heading"><span>Cookies sold</span><span class="stat-icon yellow">↗</span></div><strong id="soldValue">0</strong><span class="stat-caption">Out in the world</span></article>
+        <article class="stat-card"><div class="stat-heading"><span>Lifetime profit</span><span class="stat-icon blue">⌁</span></div><strong id="profitValue">$0.00</strong><span class="stat-caption">Since opening day</span></article>
+      </section>
+
+      <section class="play-grid">
+        <article class="panel plan-panel">
+          <div class="panel-title"><div><p class="eyebrow">THE DAILY SPECIAL</p><h2>Plan your day</h2></div><span class="fresh-badge">✦ &nbsp;Fresh batch, fresh start</span></div>
+          <p class="panel-intro">A little planning goes a long way. Keep an eye on your budget, then make it a good one.</p>
+          <form id="dayForm">
+            <label class="field-label" for="bakeInput"><span>How many to bake?</span><span class="field-hint">$0.40 each to make</span></label>
+            <div class="input-wrap"><input id="bakeInput" type="number" min="0" max="1000" step="1" value="100" inputmode="numeric"><span>cookies</span></div>
+            <div class="range-row"><input id="bakeRange" type="range" min="0" max="400" value="100" aria-label="Cookies to bake"><span class="range-caption" id="bakeRangeCaption">100 cookies</span></div>
+            <label class="field-label price-label" for="priceInput"><span>Set your price</span><span class="field-hint">Think about your neighbors</span></label>
+            <div class="input-wrap money-input"><span>$</span><input id="priceInput" type="number" min="0.25" max="20" step="0.05" value="2.00" inputmode="decimal"><span>per cookie</span></div>
+            <div class="price-presets"><button type="button" data-price="1.50">Friendly <b>$1.50</b></button><button type="button" class="selected" data-price="2.00">Just right <b>$2.00</b></button><button type="button" data-price="3.00">A little fancy <b>$3.00</b></button></div>
+            <div class="ad-heading"><label class="field-label" for="adInput"><span>Spend on a little buzz</span><span class="field-hint">Word of mouth starts here</span></label></div>
+            <div class="input-wrap money-input"><span>$</span><input id="adInput" type="number" min="0" max="1000" step="1" value="10" inputmode="numeric"><span>on advertising</span></div>
+            <div class="range-row"><input id="adRange" type="range" min="0" max="100" value="10" aria-label="Advertising budget"><span class="range-caption" id="adRangeCaption">A little nudge</span></div>
+            <div class="forecast"><span class="forecast-star">✧</span><div><b>Your day at a glance</b><span id="forecastText">Baking will cost $40.00 · Advertising $10.00</span></div><span class="forecast-total" id="forecastTotal">$50.00</span></div>
+            <button class="primary-button" id="runDayButton" type="submit"><span id="runButtonText">Open up for the day</span><span>→</span></button>
+            <p class="form-footnote" id="formFootnote">Your customers are starting to wake up.</p>
+          </form>
+        </article>
+
+        <aside class="panel shop-panel">
+          <div class="shop-illustration" aria-label="Illustration of a cookie shop" role="img">
+            <span class="sun-dot"></span><span class="shop-cloud cloud-left">☁</span><span class="shop-cloud cloud-right">☁</span>
+            <div class="awning"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="shop-sign">KEVIN'S <span>✳</span></div>
+            <div class="shop-front"><div class="window"><div class="window-glass"><span class="cookie-cookie">●</span><span class="cookie-cookie small-cookie">●</span></div><div class="window-box"></div></div><div class="shop-door"><i></i></div><div class="plant">❧</div></div>
+            <div class="customer-stage" id="customerStage" aria-live="polite" aria-label="Customers visiting the shop"><span class="customer-status" id="customerStatus">The shop is waiting for its first visitors</span><div class="customer-row" id="customerRow"></div></div>
+            <div class="shop-ground"></div>
+          </div>
+          <div class="shop-copy"><span class="little-spark">✳</span><div><h2>Kevin's Cookie Shop</h2><p>Made with butter, a little magic,<br>and a whole lot of love.</p></div></div>
+          <div class="recipe-note"><span class="note-icon">♡</span><p><b>A note from Kevin</b><br>Don't forget: every cookie costs <strong>40¢</strong> to bake. Good ingredients make good days.</p></div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel result-panel" id="resultPanel"><div class="panel-title result-title"><div><p class="eyebrow" id="resultEyebrow">READY WHEN YOU ARE</p><h2 id="resultHeading">Your next little chapter</h2></div><span class="result-day" id="resultDay">DAY 1</span></div><div class="result-empty" id="resultEmpty"><span>☼</span><p>Your first day is just around the corner.<br>Set your plan and let's get baking.</p></div><div class="result-content hidden" id="resultContent"><div class="result-numbers"><div><span>Cookies sold</span><b id="rSold">—</b></div><div><span>Revenue</span><b id="rRevenue">—</b></div><div><span>Expenses</span><b id="rExpenses">—</b></div><div><span>Today's profit</span><b id="rProfit">—</b></div></div><div class="result-bottom"><span>Cash left in the till</span><strong id="rCash">—</strong><span class="result-message" id="resultMessage"></span></div></div></article>
+        <article class="panel history-panel"><div class="panel-title"><div><p class="eyebrow">THE STORY SO FAR</p><h2>Daybook</h2></div><span class="history-count" id="historyCount">0 DAYS</span></div><div class="history-wrap"><table><thead><tr><th>DAY</th><th>BAKED</th><th>SOLD</th><th>SALES</th><th>PROFIT</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="5">A fresh page. Let's fill it with cookies.</td></tr></tbody></table></div></article>
+      </section>
+      <footer><span>✳ &nbsp;Kevin's Cookie Shop</span><span>Take it one sweet day at a time.</span></footer>
+    </main>
+  </div>
+  <dialog id="gameOverDialog" class="game-dialog"><div class="dialog-spark">✳</div><p class="eyebrow">WHAT A LOVELY LITTLE RUN</p><h2>Thirty days, <em>well spent.</em></h2><p id="finalSummary"></p><button class="primary-button" id="playAgainButton" type="button">Start a fresh shop <span>→</span></button></dialog>
+  <dialog id="resetDialog" class="game-dialog reset-dialog"><div class="dialog-spark">↺</div><p class="eyebrow">A BRAND NEW BEGINNING</p><h2>Start a fresh shop?</h2><p>Your current 30 day run will be cleared. The ovens are always ready when you are.</p><div class="dialog-actions"><button class="secondary-button" id="cancelResetButton" type="button">Keep playing</button><button class="primary-button" id="confirmResetButton" type="button">New shop <span>→</span></button></div></dialog>
+</body>
+</html>
