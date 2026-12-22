@@ -25,6 +25,6 @@ Use the **Game Tester** skill (`$game-tester`) after every modification. Run it 
 
 - Keep all player-facing game text in English.
 - Do not add a dependency without asking the user first.
-- Make small commits with clear messages that describe the change.
+- À la fin de chaque tâche terminée et testée, fais toujours un commit avec un message clair en anglais.
 - Never run `git push --force`.
 - Always rerun the Game Tester skill after a modification.
