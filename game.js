@@ -3,7 +3,7 @@
   const STORAGE_KEY = 'nours-cookie-shop-tycoon-v1';
   const STARTING_CASH = 100;
   const DAYS = 30;
-  const VARIETIES = { classic: { name: 'Classic chocolate chip', cost: 0.40, price: 2 }, oatmeal: { name: 'Oatmeal raisin', cost: 0.32, price: 1.8 }, double: { name: 'Double chocolate', cost: 0.55, price: 2.5 }, berry: { name: 'Berry sugar cookie', cost: 0.46, price: 2.2 } };
+  const VARIETIES = { classic: { name: 'Classic chocolate chip', cost: 0.40, price: 2 }, oatmeal: { name: 'Oatmeal raisin', cost: 0.32, price: 1.8 }, double: { name: 'Double chocolate', cost: 0.55, price: 2.5 }, berry: { name: 'Berry sugar cookie', cost: 0.46, price: 2.2 }, matcha: { name: 'Matcha', cost: 0.50, price: 2.4 } };
   const $ = (id) => document.getElementById(id);
   const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
   const whole = (value) => new Intl.NumberFormat('en-US').format(value);
